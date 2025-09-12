@@ -8,6 +8,10 @@ class Telaprincipal extends StatefulWidget {
 }
 
 class _TelaprincipalState extends State<Telaprincipal> {
+  var _hideText = false;
+  var _controller1 = TextEditingController();
+  var _controller2 = TextEditingController();
+  
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -28,6 +32,7 @@ class _TelaprincipalState extends State<Telaprincipal> {
               height: 200,
               ),
               TextField(
+                controller: _controller1,
                 decoration: InputDecoration(
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(20)
@@ -43,7 +48,8 @@ class _TelaprincipalState extends State<Telaprincipal> {
                 ),
 
               TextField(
-                obscureText: true,
+                controller: _controller2,
+                obscureText: _hideText,
                 decoration: InputDecoration(
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(20)
@@ -52,11 +58,32 @@ class _TelaprincipalState extends State<Telaprincipal> {
                   hint: Text("Digite sua senha"),
                   prefixIcon: Icon(Icons.password),
                   suffixIcon: IconButton(
-                    onPressed: null, 
-                    icon: Icon(Icons.visibility)
-                    ),
+                    onPressed: () {
+                    setState(() {  
+                    _hideText = !_hideText;
+                      });
+                    },
+                    icon: _hideText
+                          ? Icon(Icons.visibility)
+                          : Icon(Icons.visibility_off),
+                  ),
                 ),
               ),
+
+              SizedBox(
+                height: 15,
+              ),
+
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton(
+                  onPressed: () {
+                    print(_controller1.text);
+                    print(_controller2.text);
+                  }, 
+                  child: Text("Enviar"),
+                )
+              )
             ],
           ),
         ) 
